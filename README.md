@@ -34,9 +34,18 @@ slider e qualche scorciatoia da tastiera.
 
 ### Dal release
 
-1. Scarica l'ultima versione dalla pagina [Releases](https://github.com/ftdjsxo/DDCControl/releases).
-2. Trascina `DDCControl.app` nella cartella **Applicazioni**.
-3. Al primo avvio, fai clic destro → **Apri** (per superare Gatekeeper, l'app non è notarizzata).
+1. Scarica `DDCControl-x.x.x-macOS.zip` dalla pagina [Releases](https://github.com/ftdjsxo/DDCControl/releases) ed estrailo.
+2. Apri un terminale nella cartella estratta ed esegui:
+   ```bash
+   bash install.sh
+   ```
+   Lo script copia l'app in `/Applications` e rimuove l'attributo di quarantena che causa il messaggio **"danneggiato"** di macOS sulle app non notarizzate.
+
+**Metodo manuale alternativo:**
+```bash
+cp -R DDCControl.app /Applications/
+xattr -cr /Applications/DDCControl.app
+```
 
 ### Dai sorgenti
 
